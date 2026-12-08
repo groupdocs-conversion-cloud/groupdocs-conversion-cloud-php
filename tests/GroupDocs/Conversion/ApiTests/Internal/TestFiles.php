@@ -69,12 +69,39 @@ class TestFiles
         return $file;
     }
 
+    public static function getFileEmailWithAttachments()
+    {
+        $file = new TestFile();
+        $file->fileName = "with-attachments.msg";
+        $file->folder = "Email/";
+        return $file;
+    }
+
+    public static function getFilePptxWithNotes()
+    {
+        $file = new TestFile();
+        $file->fileName = "with-notes.pptx";
+        $file->folder = "Presentation/";
+        return $file;
+    }
+
+    public static function getFileDwgThreeLayouts()
+    {
+        $file = new TestFile();
+        $file->fileName = "three-layouts-with-layers.dwg";
+        $file->folder = "Cad/";
+        return $file;
+    }
+
     public static function getTestFilesList()
-    {        
+    {
         return array(
             self::getFileOnePageDocx(),
             self::getFilePasswordProtectedDocx(),
-            self::getFileFourPagesDocx()
+            self::getFileFourPagesDocx(),
+            self::getFileEmailWithAttachments(),
+            self::getFilePptxWithNotes(),
+            self::getFileDwgThreeLayouts()
         );
-    }      
+    }
 }

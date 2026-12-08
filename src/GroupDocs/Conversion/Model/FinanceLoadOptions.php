@@ -51,7 +51,7 @@ class FinanceLoadOptions extends LoadOptions
      * @var string[]
      */
     protected static $swaggerTypes = [
-        
+        'skipExternalResources' => 'bool'
     ];
 
     /*
@@ -60,7 +60,7 @@ class FinanceLoadOptions extends LoadOptions
      * @var string[]
      */
     protected static $swaggerFormats = [
-        
+        'skipExternalResources' => null
     ];
 
     /*
@@ -90,7 +90,7 @@ class FinanceLoadOptions extends LoadOptions
      * @var string[]
      */
     protected static $attributeMap = [
-        
+        'skipExternalResources' => 'SkipExternalResources'
     ];
 
     /*
@@ -99,7 +99,7 @@ class FinanceLoadOptions extends LoadOptions
      * @var string[]
      */
     protected static $setters = [
-        
+        'skipExternalResources' => 'setSkipExternalResources'
     ];
 
     /*
@@ -108,7 +108,7 @@ class FinanceLoadOptions extends LoadOptions
      * @var string[]
      */
     protected static $getters = [
-        
+        'skipExternalResources' => 'getSkipExternalResources'
     ];
 
     /*
@@ -163,10 +163,11 @@ class FinanceLoadOptions extends LoadOptions
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         parent::__construct($data);
 
+        $this->container['skipExternalResources'] = isset($data['skipExternalResources']) ? $data['skipExternalResources'] : null;
     }
 
     /*
@@ -178,6 +179,9 @@ class FinanceLoadOptions extends LoadOptions
     {
         $invalidProperties = parent::listInvalidProperties();
 
+        if ($this->container['skipExternalResources'] === null) {
+            $invalidProperties[] = "'skipExternalResources' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -193,9 +197,36 @@ class FinanceLoadOptions extends LoadOptions
             return false;
         }
 
+        if ($this->container['skipExternalResources'] === null) {
+            return false;
+        }
         return true;
     }
 
+
+    /*
+     * Gets skipExternalResources
+     *
+     * @return bool
+     */
+    public function getSkipExternalResources()
+    {
+        return $this->container['skipExternalResources'];
+    }
+
+    /*
+     * Sets skipExternalResources
+     *
+     * @param bool $skipExternalResources If true, external resources referenced by the document are not loaded. Local files are never loaded, and remote resources only from public addresses. Default: true
+     *
+     * @return $this
+     */
+    public function setSkipExternalResources($skipExternalResources)
+    {
+        $this->container['skipExternalResources'] = $skipExternalResources;
+
+        return $this;
+    }
     /*
      * Returns true if offset exists. False otherwise.
      *
@@ -203,7 +234,7 @@ class FinanceLoadOptions extends LoadOptions
      *
      * @return boolean
      */
-    public function offsetExists($offset)
+    public function offsetExists(mixed $offset): bool
     {
         return isset($this->container[$offset]);
     }
@@ -215,7 +246,7 @@ class FinanceLoadOptions extends LoadOptions
      *
      * @return mixed
      */
-    public function offsetGet($offset)
+    public function offsetGet(mixed $offset): mixed
     {
         return isset($this->container[$offset]) ? $this->container[$offset] : null;
     }
@@ -228,7 +259,7 @@ class FinanceLoadOptions extends LoadOptions
      *
      * @return void
      */
-    public function offsetSet($offset, $value)
+    public function offsetSet(mixed $offset, mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
@@ -244,7 +275,7 @@ class FinanceLoadOptions extends LoadOptions
      *
      * @return void
      */
-    public function offsetUnset($offset)
+    public function offsetUnset(mixed $offset): void
     {
         unset($this->container[$offset]);
     }

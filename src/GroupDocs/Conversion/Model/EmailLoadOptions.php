@@ -64,7 +64,9 @@ class EmailLoadOptions extends LoadOptions
         'displayFromEmailAddress' => 'bool',
         'displayHeader' => 'bool',
         'defaultFont' => 'string',
-        'fontSubstitutes' => 'map[string,string]'
+        'fontSubstitutes' => 'map[string,string]',
+        'mergeAttachments' => 'bool',
+        'pageLayout' => 'string'
     ];
 
     /*
@@ -86,7 +88,9 @@ class EmailLoadOptions extends LoadOptions
         'displayFromEmailAddress' => null,
         'displayHeader' => null,
         'defaultFont' => null,
-        'fontSubstitutes' => null
+        'fontSubstitutes' => null,
+        'mergeAttachments' => null,
+        'pageLayout' => null
     ];
 
     /*
@@ -129,7 +133,9 @@ class EmailLoadOptions extends LoadOptions
         'displayFromEmailAddress' => 'DisplayFromEmailAddress',
         'displayHeader' => 'DisplayHeader',
         'defaultFont' => 'DefaultFont',
-        'fontSubstitutes' => 'FontSubstitutes'
+        'fontSubstitutes' => 'FontSubstitutes',
+        'mergeAttachments' => 'MergeAttachments',
+        'pageLayout' => 'PageLayout'
     ];
 
     /*
@@ -151,7 +157,9 @@ class EmailLoadOptions extends LoadOptions
         'displayFromEmailAddress' => 'setDisplayFromEmailAddress',
         'displayHeader' => 'setDisplayHeader',
         'defaultFont' => 'setDefaultFont',
-        'fontSubstitutes' => 'setFontSubstitutes'
+        'fontSubstitutes' => 'setFontSubstitutes',
+        'mergeAttachments' => 'setMergeAttachments',
+        'pageLayout' => 'setPageLayout'
     ];
 
     /*
@@ -173,7 +181,9 @@ class EmailLoadOptions extends LoadOptions
         'displayFromEmailAddress' => 'getDisplayFromEmailAddress',
         'displayHeader' => 'getDisplayHeader',
         'defaultFont' => 'getDefaultFont',
-        'fontSubstitutes' => 'getFontSubstitutes'
+        'fontSubstitutes' => 'getFontSubstitutes',
+        'mergeAttachments' => 'getMergeAttachments',
+        'pageLayout' => 'getPageLayout'
     ];
 
     /*
@@ -217,8 +227,25 @@ class EmailLoadOptions extends LoadOptions
         return self::$swaggerModelName;
     }
 
+    const PAGE_LAYOUT_NONE = 'None';
+    const PAGE_LAYOUT_SCALE_TO_PAGE_WIDTH = 'ScaleToPageWidth';
+    const PAGE_LAYOUT_SCALE_TO_PAGE_HEIGHT = 'ScaleToPageHeight';
     
 
+    
+    /*
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getPageLayoutAllowableValues()
+    {
+        return [
+            self::PAGE_LAYOUT_NONE,
+            self::PAGE_LAYOUT_SCALE_TO_PAGE_WIDTH,
+            self::PAGE_LAYOUT_SCALE_TO_PAGE_HEIGHT,
+        ];
+    }
     
 
 
@@ -228,7 +255,7 @@ class EmailLoadOptions extends LoadOptions
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         parent::__construct($data);
 
@@ -246,6 +273,8 @@ class EmailLoadOptions extends LoadOptions
         $this->container['displayHeader'] = isset($data['displayHeader']) ? $data['displayHeader'] : null;
         $this->container['defaultFont'] = isset($data['defaultFont']) ? $data['defaultFont'] : null;
         $this->container['fontSubstitutes'] = isset($data['fontSubstitutes']) ? $data['fontSubstitutes'] : null;
+        $this->container['mergeAttachments'] = isset($data['mergeAttachments']) ? $data['mergeAttachments'] : null;
+        $this->container['pageLayout'] = isset($data['pageLayout']) ? $data['pageLayout'] : null;
     }
 
     /*
@@ -287,6 +316,20 @@ class EmailLoadOptions extends LoadOptions
         if ($this->container['displayHeader'] === null) {
             $invalidProperties[] = "'displayHeader' can't be null";
         }
+        if ($this->container['mergeAttachments'] === null) {
+            $invalidProperties[] = "'mergeAttachments' can't be null";
+        }
+        if ($this->container['pageLayout'] === null) {
+            $invalidProperties[] = "'pageLayout' can't be null";
+        }
+        $allowedValues = $this->getPageLayoutAllowableValues();
+        if (!in_array($this->container['pageLayout'], $allowedValues)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'pageLayout', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
         return $invalidProperties;
     }
 
@@ -330,6 +373,16 @@ class EmailLoadOptions extends LoadOptions
             return false;
         }
         if ($this->container['displayHeader'] === null) {
+            return false;
+        }
+        if ($this->container['mergeAttachments'] === null) {
+            return false;
+        }
+        if ($this->container['pageLayout'] === null) {
+            return false;
+        }
+        $allowedValues = $this->getPageLayoutAllowableValues();
+        if (!in_array($this->container['pageLayout'], $allowedValues)) {
             return false;
         }
         return true;
@@ -671,6 +724,59 @@ class EmailLoadOptions extends LoadOptions
 
         return $this;
     }
+
+    /*
+     * Gets mergeAttachments
+     *
+     * @return bool
+     */
+    public function getMergeAttachments()
+    {
+        return $this->container['mergeAttachments'];
+    }
+
+    /*
+     * Sets mergeAttachments
+     *
+     * @param bool $mergeAttachments When converting an EML, EMLX or MSG message to PDF, merges the message body and its attachments into one PDF with a bookmark per part. Attachments that cannot be converted to PDF are skipped. Only PDF is supported as the target format when enabled. Default: false
+     *
+     * @return $this
+     */
+    public function setMergeAttachments($mergeAttachments)
+    {
+        $this->container['mergeAttachments'] = $mergeAttachments;
+
+        return $this;
+    }
+
+    /*
+     * Gets pageLayout
+     *
+     * @return string
+     */
+    public function getPageLayout()
+    {
+        return $this->container['pageLayout'];
+    }
+
+    /*
+     * Sets pageLayout
+     *
+     * @param string $pageLayout Specifies the page layout of the message body. ScaleToPageWidth shrinks wide content, such as wide tables, to fit the page instead of clipping it. Default: None
+     *
+     * @return $this
+     */
+    public function setPageLayout($pageLayout)
+    {
+        $allowedValues = $this->getPageLayoutAllowableValues();
+        if ((!is_numeric($pageLayout) && !in_array($pageLayout, $allowedValues)) || (is_numeric($pageLayout) && !in_array($allowedValues[$pageLayout], $allowedValues))) {
+            throw new \InvalidArgumentException(sprintf("Invalid value for 'pageLayout', must be one of '%s'", implode("', '", $allowedValues)));
+        }
+			
+        $this->container['pageLayout'] = $pageLayout;
+
+        return $this;
+    }
     /*
      * Returns true if offset exists. False otherwise.
      *
@@ -678,7 +784,7 @@ class EmailLoadOptions extends LoadOptions
      *
      * @return boolean
      */
-    public function offsetExists($offset)
+    public function offsetExists(mixed $offset): bool
     {
         return isset($this->container[$offset]);
     }
@@ -690,7 +796,7 @@ class EmailLoadOptions extends LoadOptions
      *
      * @return mixed
      */
-    public function offsetGet($offset)
+    public function offsetGet(mixed $offset): mixed
     {
         return isset($this->container[$offset]) ? $this->container[$offset] : null;
     }
@@ -703,7 +809,7 @@ class EmailLoadOptions extends LoadOptions
      *
      * @return void
      */
-    public function offsetSet($offset, $value)
+    public function offsetSet(mixed $offset, mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
@@ -719,7 +825,7 @@ class EmailLoadOptions extends LoadOptions
      *
      * @return void
      */
-    public function offsetUnset($offset)
+    public function offsetUnset(mixed $offset): void
     {
         unset($this->container[$offset]);
     }

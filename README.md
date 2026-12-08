@@ -4,6 +4,8 @@ This repository contains GroupDocs.Conversion Cloud SDK for PHP source code. Thi
 
 ## Installation
 
+The SDK requires PHP 8.2 or later.
+
 ### Composer
 
 The package is available at [Packagist](https://packagist.org/) and it can be installed via [Composer](http://getcomposer.org/) by executing following command:
@@ -120,6 +122,23 @@ try {
 
 ?>
 ```
+
+## Tests
+
+To run the tests set your Client Id and Client Secret in [config.json](tests/GroupDocs/Conversion/config.json) and execute following commands:
+
+```
+composer install
+./vendor/bin/phpunit
+```
+
+Credentials and API url can also be passed via `TEST_APP_SID`, `TEST_APP_KEY` and `TEST_API_BASE_URL` environment variables, which take precedence over `config.json`:
+
+```
+TEST_APP_SID=... TEST_APP_KEY=... ./vendor/bin/phpunit
+```
+
+Tests that do not require a cloud connection (`tests/GroupDocs/Conversion/ModelTests`) can be run separately: `./vendor/bin/phpunit tests/GroupDocs/Conversion/ModelTests`.
 
 ## Licensing
 

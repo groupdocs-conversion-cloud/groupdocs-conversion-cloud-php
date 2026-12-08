@@ -30,6 +30,9 @@ namespace GroupDocs\Conversion\ApiTests;
 use GroupDocs\Conversion\Configuration;
 use GroupDocs\Conversion\InfoApi;
 use GroupDocs\Conversion\Model\Requests;
+use GroupDocs\Conversion\ApiTests\Internal\TestConfig;
+
+require_once __DIR__ . "/Internal/TestConfig.php";
 
 class AuthApiTest extends \PHPUnit\Framework\TestCase
 {
@@ -77,9 +80,6 @@ class AuthApiTest extends \PHPUnit\Framework\TestCase
 
     protected static function getConfig()
     {
-        $contents = file_get_contents(realpath(__DIR__ . "/../config.json"));
-        $config = \GuzzleHttp\json_decode($contents, true);
-
-        return $config;
+        return TestConfig::get();
     }    
 }

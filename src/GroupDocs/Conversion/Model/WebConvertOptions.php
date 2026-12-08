@@ -54,7 +54,8 @@ class WebConvertOptions extends ConvertOptions
         'usePdf' => 'bool',
         'fixedLayout' => 'bool',
         'fixedLayoutShowBorders' => 'bool',
-        'zoom' => 'int'
+        'zoom' => 'int',
+        'slideShow' => 'bool'
     ];
 
     /*
@@ -66,7 +67,8 @@ class WebConvertOptions extends ConvertOptions
         'usePdf' => null,
         'fixedLayout' => null,
         'fixedLayoutShowBorders' => null,
-        'zoom' => 'int32'
+        'zoom' => 'int32',
+        'slideShow' => null
     ];
 
     /*
@@ -99,7 +101,8 @@ class WebConvertOptions extends ConvertOptions
         'usePdf' => 'UsePdf',
         'fixedLayout' => 'FixedLayout',
         'fixedLayoutShowBorders' => 'FixedLayoutShowBorders',
-        'zoom' => 'Zoom'
+        'zoom' => 'Zoom',
+        'slideShow' => 'SlideShow'
     ];
 
     /*
@@ -111,7 +114,8 @@ class WebConvertOptions extends ConvertOptions
         'usePdf' => 'setUsePdf',
         'fixedLayout' => 'setFixedLayout',
         'fixedLayoutShowBorders' => 'setFixedLayoutShowBorders',
-        'zoom' => 'setZoom'
+        'zoom' => 'setZoom',
+        'slideShow' => 'setSlideShow'
     ];
 
     /*
@@ -123,7 +127,8 @@ class WebConvertOptions extends ConvertOptions
         'usePdf' => 'getUsePdf',
         'fixedLayout' => 'getFixedLayout',
         'fixedLayoutShowBorders' => 'getFixedLayoutShowBorders',
-        'zoom' => 'getZoom'
+        'zoom' => 'getZoom',
+        'slideShow' => 'getSlideShow'
     ];
 
     /*
@@ -178,7 +183,7 @@ class WebConvertOptions extends ConvertOptions
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         parent::__construct($data);
 
@@ -186,6 +191,7 @@ class WebConvertOptions extends ConvertOptions
         $this->container['fixedLayout'] = isset($data['fixedLayout']) ? $data['fixedLayout'] : null;
         $this->container['fixedLayoutShowBorders'] = isset($data['fixedLayoutShowBorders']) ? $data['fixedLayoutShowBorders'] : null;
         $this->container['zoom'] = isset($data['zoom']) ? $data['zoom'] : null;
+        $this->container['slideShow'] = isset($data['slideShow']) ? $data['slideShow'] : null;
     }
 
     /*
@@ -208,6 +214,9 @@ class WebConvertOptions extends ConvertOptions
         }
         if ($this->container['zoom'] === null) {
             $invalidProperties[] = "'zoom' can't be null";
+        }
+        if ($this->container['slideShow'] === null) {
+            $invalidProperties[] = "'slideShow' can't be null";
         }
         return $invalidProperties;
     }
@@ -234,6 +243,9 @@ class WebConvertOptions extends ConvertOptions
             return false;
         }
         if ($this->container['zoom'] === null) {
+            return false;
+        }
+        if ($this->container['slideShow'] === null) {
             return false;
         }
         return true;
@@ -335,6 +347,30 @@ class WebConvertOptions extends ConvertOptions
 
         return $this;
     }
+
+    /*
+     * Gets slideShow
+     *
+     * @return bool
+     */
+    public function getSlideShow()
+    {
+        return $this->container['slideShow'];
+    }
+
+    /*
+     * Sets slideShow
+     *
+     * @param bool $slideShow Converts a presentation into a single self-contained HTML slideshow with slide transitions and animations, instead of a static page. Applies only to presentation sources and is ignored for every other conversion. The page loads its two slideshow scripts from a CDN. Cannot be combined with UsePdf, MHT/MHTML targets, a watermark or a Zoom other than 100. Default: false
+     *
+     * @return $this
+     */
+    public function setSlideShow($slideShow)
+    {
+        $this->container['slideShow'] = $slideShow;
+
+        return $this;
+    }
     /*
      * Returns true if offset exists. False otherwise.
      *
@@ -342,7 +378,7 @@ class WebConvertOptions extends ConvertOptions
      *
      * @return boolean
      */
-    public function offsetExists($offset)
+    public function offsetExists(mixed $offset): bool
     {
         return isset($this->container[$offset]);
     }
@@ -354,7 +390,7 @@ class WebConvertOptions extends ConvertOptions
      *
      * @return mixed
      */
-    public function offsetGet($offset)
+    public function offsetGet(mixed $offset): mixed
     {
         return isset($this->container[$offset]) ? $this->container[$offset] : null;
     }
@@ -367,7 +403,7 @@ class WebConvertOptions extends ConvertOptions
      *
      * @return void
      */
-    public function offsetSet($offset, $value)
+    public function offsetSet(mixed $offset, mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
@@ -383,7 +419,7 @@ class WebConvertOptions extends ConvertOptions
      *
      * @return void
      */
-    public function offsetUnset($offset)
+    public function offsetUnset(mixed $offset): void
     {
         unset($this->container[$offset]);
     }

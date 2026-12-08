@@ -52,6 +52,7 @@ class CadLoadOptions extends LoadOptions
      */
     protected static $swaggerTypes = [
         'layoutNames' => 'string[]',
+        'layoutScope' => 'string',
         'drawType' => 'string',
         'drawColor' => 'string',
         'backgroundColor' => 'string'
@@ -64,6 +65,7 @@ class CadLoadOptions extends LoadOptions
      */
     protected static $swaggerFormats = [
         'layoutNames' => null,
+        'layoutScope' => null,
         'drawType' => null,
         'drawColor' => null,
         'backgroundColor' => null
@@ -97,6 +99,7 @@ class CadLoadOptions extends LoadOptions
      */
     protected static $attributeMap = [
         'layoutNames' => 'LayoutNames',
+        'layoutScope' => 'LayoutScope',
         'drawType' => 'DrawType',
         'drawColor' => 'DrawColor',
         'backgroundColor' => 'BackgroundColor'
@@ -109,6 +112,7 @@ class CadLoadOptions extends LoadOptions
      */
     protected static $setters = [
         'layoutNames' => 'setLayoutNames',
+        'layoutScope' => 'setLayoutScope',
         'drawType' => 'setDrawType',
         'drawColor' => 'setDrawColor',
         'backgroundColor' => 'setBackgroundColor'
@@ -121,6 +125,7 @@ class CadLoadOptions extends LoadOptions
      */
     protected static $getters = [
         'layoutNames' => 'getLayoutNames',
+        'layoutScope' => 'getLayoutScope',
         'drawType' => 'getDrawType',
         'drawColor' => 'getDrawColor',
         'backgroundColor' => 'getBackgroundColor'
@@ -167,10 +172,27 @@ class CadLoadOptions extends LoadOptions
         return self::$swaggerModelName;
     }
 
+    const LAYOUT_SCOPE_BOTH = 'Both';
+    const LAYOUT_SCOPE_MODEL = 'Model';
+    const LAYOUT_SCOPE_LAYOUTS = 'Layouts';
     const DRAW_TYPE_USE_DRAW_COLOR = 'UseDrawColor';
     const DRAW_TYPE_USE_OBJECT_COLOR = 'UseObjectColor';
     
 
+    
+    /*
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getLayoutScopeAllowableValues()
+    {
+        return [
+            self::LAYOUT_SCOPE_BOTH,
+            self::LAYOUT_SCOPE_MODEL,
+            self::LAYOUT_SCOPE_LAYOUTS,
+        ];
+    }
     
     /*
      * Gets allowable values of the enum
@@ -193,11 +215,12 @@ class CadLoadOptions extends LoadOptions
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         parent::__construct($data);
 
         $this->container['layoutNames'] = isset($data['layoutNames']) ? $data['layoutNames'] : null;
+        $this->container['layoutScope'] = isset($data['layoutScope']) ? $data['layoutScope'] : null;
         $this->container['drawType'] = isset($data['drawType']) ? $data['drawType'] : null;
         $this->container['drawColor'] = isset($data['drawColor']) ? $data['drawColor'] : null;
         $this->container['backgroundColor'] = isset($data['backgroundColor']) ? $data['backgroundColor'] : null;
@@ -211,6 +234,17 @@ class CadLoadOptions extends LoadOptions
     public function listInvalidProperties()
     {
         $invalidProperties = parent::listInvalidProperties();
+
+        if ($this->container['layoutScope'] === null) {
+            $invalidProperties[] = "'layoutScope' can't be null";
+        }
+        $allowedValues = $this->getLayoutScopeAllowableValues();
+        if (!in_array($this->container['layoutScope'], $allowedValues)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'layoutScope', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
 
         if ($this->container['drawType'] === null) {
             $invalidProperties[] = "'drawType' can't be null";
@@ -238,6 +272,13 @@ class CadLoadOptions extends LoadOptions
             return false;
         }
 
+        if ($this->container['layoutScope'] === null) {
+            return false;
+        }
+        $allowedValues = $this->getLayoutScopeAllowableValues();
+        if (!in_array($this->container['layoutScope'], $allowedValues)) {
+            return false;
+        }
         if ($this->container['drawType'] === null) {
             return false;
         }
@@ -269,6 +310,35 @@ class CadLoadOptions extends LoadOptions
     public function setLayoutNames($layoutNames)
     {
         $this->container['layoutNames'] = $layoutNames;
+
+        return $this;
+    }
+
+    /*
+     * Gets layoutScope
+     *
+     * @return string
+     */
+    public function getLayoutScope()
+    {
+        return $this->container['layoutScope'];
+    }
+
+    /*
+     * Sets layoutScope
+     *
+     * @param string $layoutScope Which drawing spaces are converted: Both (default), Model or Layouts. Ignored when LayoutNames is set. A scope that selects none of the drawing's sheets fails the request.
+     *
+     * @return $this
+     */
+    public function setLayoutScope($layoutScope)
+    {
+        $allowedValues = $this->getLayoutScopeAllowableValues();
+        if ((!is_numeric($layoutScope) && !in_array($layoutScope, $allowedValues)) || (is_numeric($layoutScope) && !in_array($allowedValues[$layoutScope], $allowedValues))) {
+            throw new \InvalidArgumentException(sprintf("Invalid value for 'layoutScope', must be one of '%s'", implode("', '", $allowedValues)));
+        }
+			
+        $this->container['layoutScope'] = $layoutScope;
 
         return $this;
     }
@@ -356,7 +426,7 @@ class CadLoadOptions extends LoadOptions
      *
      * @return boolean
      */
-    public function offsetExists($offset)
+    public function offsetExists(mixed $offset): bool
     {
         return isset($this->container[$offset]);
     }
@@ -368,7 +438,7 @@ class CadLoadOptions extends LoadOptions
      *
      * @return mixed
      */
-    public function offsetGet($offset)
+    public function offsetGet(mixed $offset): mixed
     {
         return isset($this->container[$offset]) ? $this->container[$offset] : null;
     }
@@ -381,7 +451,7 @@ class CadLoadOptions extends LoadOptions
      *
      * @return void
      */
-    public function offsetSet($offset, $value)
+    public function offsetSet(mixed $offset, mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
@@ -397,7 +467,7 @@ class CadLoadOptions extends LoadOptions
      *
      * @return void
      */
-    public function offsetUnset($offset)
+    public function offsetUnset(mixed $offset): void
     {
         unset($this->container[$offset]);
     }

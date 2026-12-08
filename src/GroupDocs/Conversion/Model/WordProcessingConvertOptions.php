@@ -59,7 +59,8 @@ class WordProcessingConvertOptions extends ConvertOptions
         'pdfRecognitionMode' => 'string',
         'pageSize' => 'string',
         'pageOrientation' => 'string',
-        'rtfOptions' => '\GroupDocs\Conversion\Model\RtfConvertOptions'
+        'rtfOptions' => '\GroupDocs\Conversion\Model\RtfConvertOptions',
+        'markdownOptions' => '\GroupDocs\Conversion\Model\MarkdownConvertOptions'
     ];
 
     /*
@@ -76,7 +77,8 @@ class WordProcessingConvertOptions extends ConvertOptions
         'pdfRecognitionMode' => null,
         'pageSize' => null,
         'pageOrientation' => null,
-        'rtfOptions' => null
+        'rtfOptions' => null,
+        'markdownOptions' => null
     ];
 
     /*
@@ -114,7 +116,8 @@ class WordProcessingConvertOptions extends ConvertOptions
         'pdfRecognitionMode' => 'PdfRecognitionMode',
         'pageSize' => 'PageSize',
         'pageOrientation' => 'PageOrientation',
-        'rtfOptions' => 'RtfOptions'
+        'rtfOptions' => 'RtfOptions',
+        'markdownOptions' => 'MarkdownOptions'
     ];
 
     /*
@@ -131,7 +134,8 @@ class WordProcessingConvertOptions extends ConvertOptions
         'pdfRecognitionMode' => 'setPdfRecognitionMode',
         'pageSize' => 'setPageSize',
         'pageOrientation' => 'setPageOrientation',
-        'rtfOptions' => 'setRtfOptions'
+        'rtfOptions' => 'setRtfOptions',
+        'markdownOptions' => 'setMarkdownOptions'
     ];
 
     /*
@@ -148,7 +152,8 @@ class WordProcessingConvertOptions extends ConvertOptions
         'pdfRecognitionMode' => 'getPdfRecognitionMode',
         'pageSize' => 'getPageSize',
         'pageOrientation' => 'getPageOrientation',
-        'rtfOptions' => 'getRtfOptions'
+        'rtfOptions' => 'getRtfOptions',
+        'markdownOptions' => 'getMarkdownOptions'
     ];
 
     /*
@@ -282,7 +287,7 @@ class WordProcessingConvertOptions extends ConvertOptions
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         parent::__construct($data);
 
@@ -295,6 +300,7 @@ class WordProcessingConvertOptions extends ConvertOptions
         $this->container['pageSize'] = isset($data['pageSize']) ? $data['pageSize'] : null;
         $this->container['pageOrientation'] = isset($data['pageOrientation']) ? $data['pageOrientation'] : null;
         $this->container['rtfOptions'] = isset($data['rtfOptions']) ? $data['rtfOptions'] : null;
+        $this->container['markdownOptions'] = isset($data['markdownOptions']) ? $data['markdownOptions'] : null;
     }
 
     /*
@@ -536,7 +542,7 @@ class WordProcessingConvertOptions extends ConvertOptions
     /*
      * Sets pdfRecognitionMode
      *
-     * @param string $pdfRecognitionMode Recognition mode when converting from pdf
+     * @param string $pdfRecognitionMode Recognition mode when converting from PDF, including web documents loaded with UsePdf. Textbox keeps the original look and graphics; Flow produces a more editable document. If omitted, Textbox is used, but a request without any ConvertOptions uses Flow. Set it explicitly to get the same result either way.
      *
      * @return $this
      */
@@ -633,6 +639,30 @@ class WordProcessingConvertOptions extends ConvertOptions
 
         return $this;
     }
+
+    /*
+     * Gets markdownOptions
+     *
+     * @return \GroupDocs\Conversion\Model\MarkdownConvertOptions
+     */
+    public function getMarkdownOptions()
+    {
+        return $this->container['markdownOptions'];
+    }
+
+    /*
+     * Sets markdownOptions
+     *
+     * @param \GroupDocs\Conversion\Model\MarkdownConvertOptions $markdownOptions Markdown specific convert options
+     *
+     * @return $this
+     */
+    public function setMarkdownOptions($markdownOptions)
+    {
+        $this->container['markdownOptions'] = $markdownOptions;
+
+        return $this;
+    }
     /*
      * Returns true if offset exists. False otherwise.
      *
@@ -640,7 +670,7 @@ class WordProcessingConvertOptions extends ConvertOptions
      *
      * @return boolean
      */
-    public function offsetExists($offset)
+    public function offsetExists(mixed $offset): bool
     {
         return isset($this->container[$offset]);
     }
@@ -652,7 +682,7 @@ class WordProcessingConvertOptions extends ConvertOptions
      *
      * @return mixed
      */
-    public function offsetGet($offset)
+    public function offsetGet(mixed $offset): mixed
     {
         return isset($this->container[$offset]) ? $this->container[$offset] : null;
     }
@@ -665,7 +695,7 @@ class WordProcessingConvertOptions extends ConvertOptions
      *
      * @return void
      */
-    public function offsetSet($offset, $value)
+    public function offsetSet(mixed $offset, mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
@@ -681,7 +711,7 @@ class WordProcessingConvertOptions extends ConvertOptions
      *
      * @return void
      */
-    public function offsetUnset($offset)
+    public function offsetUnset(mixed $offset): void
     {
         unset($this->container[$offset]);
     }

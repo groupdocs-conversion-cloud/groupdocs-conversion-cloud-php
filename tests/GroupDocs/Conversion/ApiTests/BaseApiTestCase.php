@@ -34,6 +34,9 @@ use GroupDocs\Conversion\InfoApi;
 use GroupDocs\Conversion\StorageApi;
 use GroupDocs\Conversion\FileApi;
 use GroupDocs\Conversion\FolderApi;
+use GroupDocs\Conversion\ApiTests\Internal\TestConfig;
+
+require_once __DIR__ . "/Internal/TestConfig.php";
 
 class BaseApiTestCase extends \PHPUnit\Framework\TestCase
 {
@@ -97,10 +100,7 @@ class BaseApiTestCase extends \PHPUnit\Framework\TestCase
 
     protected static function getConfig()
     {
-        $contents = file_get_contents(realpath(__DIR__ . "/../config.json"));
-        $config = \GuzzleHttp\json_decode($contents, true);
-
-        return $config;
+        return TestConfig::get();
     }
 
     private static function _uploadTestFiles()

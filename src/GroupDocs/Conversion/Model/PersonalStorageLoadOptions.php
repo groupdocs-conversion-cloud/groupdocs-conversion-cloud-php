@@ -168,7 +168,7 @@ class PersonalStorageLoadOptions extends LoadOptions
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         parent::__construct($data);
 
@@ -247,7 +247,7 @@ class PersonalStorageLoadOptions extends LoadOptions
     /*
      * Sets depth
      *
-     * @param int $depth Controls how many levels in depth to perform conversion
+     * @param int $depth How many levels of contained documents are converted: 1 converts the messages in the folder, 2 also their attachments, and so on. 0 (the default) uses the engine default, 3. A negative value converts no contained document.
      *
      * @return $this
      */
@@ -264,7 +264,7 @@ class PersonalStorageLoadOptions extends LoadOptions
      *
      * @return boolean
      */
-    public function offsetExists($offset)
+    public function offsetExists(mixed $offset): bool
     {
         return isset($this->container[$offset]);
     }
@@ -276,7 +276,7 @@ class PersonalStorageLoadOptions extends LoadOptions
      *
      * @return mixed
      */
-    public function offsetGet($offset)
+    public function offsetGet(mixed $offset): mixed
     {
         return isset($this->container[$offset]) ? $this->container[$offset] : null;
     }
@@ -289,7 +289,7 @@ class PersonalStorageLoadOptions extends LoadOptions
      *
      * @return void
      */
-    public function offsetSet($offset, $value)
+    public function offsetSet(mixed $offset, mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
@@ -305,7 +305,7 @@ class PersonalStorageLoadOptions extends LoadOptions
      *
      * @return void
      */
-    public function offsetUnset($offset)
+    public function offsetUnset(mixed $offset): void
     {
         unset($this->container[$offset]);
     }
